@@ -1,0 +1,19 @@
+
+how should i model the window data?
+hm....
+
+
+typedef struct {
+    u8 r, g, b;
+} win_col;
+
+typedef struct {
+    u8 c[2];// why do i need a char if all i want to draw is a space
+    win_col fg_col;
+    win_col bg_col;
+} win_tile;
+
+typedef struct{
+    u32 width, height;
+    win_tile* data;
+} win_buf;
